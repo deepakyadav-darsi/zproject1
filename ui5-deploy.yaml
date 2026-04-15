@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: com.sap.zproject1
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: C_2_ON_P
+          url: http://s4h.demo.com:443
+          client: '800'
+        app:
+          name: ZPROJECT1
+          package: ZPKG1100897
+          transport: Z25K900054
+        exclude:
+          - /test/
